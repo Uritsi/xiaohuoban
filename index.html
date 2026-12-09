@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#79cdd9" />
+    <title>小伙伴出来啦 · 街角动物救援</title>
+    <script type="module" crossorigin src="./assets/index-Ro4GZ1ua.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DydLBYCr.css">
+  </head>
+  <body>
+    <main class="desktop-shell">
+      <aside class="desktop-note" aria-hidden="true">
+        <div class="note-paw">✿</div>
+        <h1>小伙伴<br /><span>出来啦</span></h1>
+        <p>在晴天的小店里，<br />找到每一位小伙伴。</p>
+        <div class="note-animals"><img src="./art/cat.png" alt="" /><img src="./art/dog.png" alt="" /><img src="./art/rabbit.png" alt="" /></div>
+        <small>五关救援 · 三件合成 · 轻松玩</small>
+      </aside>
+
+      <div id="game" class="game-shell">
+        <div class="sky-cloud cloud-left" aria-hidden="true"></div>
+        <div class="sky-cloud cloud-right" aria-hidden="true"></div>
+        <div class="tree-top tree-left" aria-hidden="true"></div>
+        <div class="tree-top tree-right" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <div id="level-chip" class="level-chip">第 1 关</div>
+          <div class="brand" aria-label="小伙伴出来啦"><span>小伙伴</span><strong>出来啦</strong><i aria-hidden="true">●</i></div>
+          <button id="sound-button" class="sound-button" type="button" aria-label="关闭音乐和音效" aria-pressed="true" title="音乐和音效">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19.5 6a9 9 0 0 1 0 12"/></svg>
+          </button>
+        </header>
+
+        <section class="mission-bar" aria-label="本关救援目标">
+          <div id="pet-progress" class="pet-progress"></div>
+          <div class="mission-copy"><strong id="mission-title">救出小猫</strong><span id="mission-count">0 / 1</span></div>
+        </section>
+
+        <div class="awning" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+        <section class="shop-zone" aria-label="宠物用品方块">
+          <div class="shelf-decor shelf-left" aria-hidden="true"><div class="shelf-board"></div><div class="shelf-jar"></div><div class="shelf-board"></div></div>
+          <div class="shelf-decor shelf-right" aria-hidden="true"><div class="shelf-plant">✿</div><div class="shelf-board"></div><div class="shelf-jar"></div></div>
+          <div id="board" class="board" role="group" aria-label="点选用品方块">
+            <div id="tile-layer" class="tile-layer"></div>
+            <div id="pet-layer" class="pet-layer" aria-hidden="true"></div>
+          </div>
+          <div id="board-caption" class="board-caption">看准小猫所在的方块，凑齐三件！</div>
+        </section>
+
+        <section class="bottom-panel">
+          <div class="rule-pill"><span aria-hidden="true">✦</span><span id="rule-text">凑齐三件，救出小猫</span><span aria-hidden="true">✦</span></div>
+          <div class="tray-heading"><strong>收集槽</strong><small id="tray-hint">三件相同用品会自动合成</small></div>
+          <div id="tray" class="tray" aria-label="七格收集槽"></div>
+          <div class="action-row">
+            <button id="undo-button" class="action-button undo" type="button"><span aria-hidden="true">↶</span>撤回 <small id="undo-count">1</small></button>
+            <button id="shuffle-button" class="action-button shuffle" type="button"><span aria-hidden="true">⟳</span>重排 <small id="shuffle-count">2</small></button>
+            <button id="restart-button" class="action-button restart" type="button"><span aria-hidden="true">↻</span>重玩</button>
+          </div>
+        </section>
+
+        <div id="toast" class="toast" role="status"></div>
+
+        <div id="intro-overlay" class="overlay">
+          <div class="intro-card">
+            <div class="intro-sky" aria-hidden="true"><div class="intro-awning"></div><div class="intro-pets"><img src="./art/cat.png" alt="" /><img src="./art/dog.png" alt="" /><img src="./art/rabbit.png" alt="" /></div></div>
+            <span class="intro-kicker">晴天街角 · 动物救援</span>
+            <h2>小伙伴<br /><em>出来啦！</em></h2>
+            <p>凑齐三件同类用品，把站在方块上的小动物救出来。每关救出全部伙伴，就能去下一关！</p>
+            <button id="start-button" class="primary-button" type="button">开始救援 <span aria-hidden="true">→</span></button>
+            <small>五关 · 小猫 / 小狗 / 小兔 · 音乐可关闭</small>
+          </div>
+        </div>
+
+        <div id="fail-overlay" class="overlay hidden" aria-live="assertive">
+          <div class="dialog-card"><div class="dialog-icon">!</div><h2>收集槽满啦</h2><p>别着急，小伙伴还在等你。可以撤回一步，或重新试试这关。</p><button id="fail-undo-button" class="secondary-button" type="button">撤回一步</button><button id="retry-button" class="primary-button" type="button">重试本关 ↻</button></div>
+        </div>
+
+        <div id="reward-overlay" class="overlay hidden" aria-live="polite">
+          <div class="reward-card"><span id="reward-kicker" class="intro-kicker">第 1 关完成</span><h2 id="reward-title">小猫出来啦！</h2><p id="reward-subtitle">谢谢你把小伙伴救出来</p><div id="reward-pets" class="reward-pets"></div><div class="reward-confetti" aria-hidden="true">✦　✿　✦</div><button id="next-button" class="primary-button" type="button">进入第 2 关 →</button></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
